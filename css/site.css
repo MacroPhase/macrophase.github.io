@@ -1109,7 +1109,7 @@ h2 + .lede { margin-top: 1.4rem; }
 /* ---------- Gallery ---------- */
 
 .gallery {
-  overflow: hidden;
+  overflow-x: clip;
   padding: clamp(2.5rem, 5vw, 4rem) 0 0;
 }
 .gallery .marquee-track { gap: 1.6rem; --speed: 80s; animation-name: marquee-gallery; }
@@ -1355,7 +1355,7 @@ h2 + .lede { margin-top: 1.4rem; }
 .web-tabs { justify-content: center; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
 
 .devices { position: relative; margin-top: 1.5rem; padding: 0 10% 3.5% 0; }
-.devices > .phone { position: absolute; right: 0; bottom: 0; width: 19%; }
+.devices-phone { position: absolute; right: 0; bottom: 0; width: 19%; }
 
 .browser {
   border-radius: 1rem;
@@ -1561,7 +1561,7 @@ h2 + .lede { margin-top: 1.4rem; }
   .assets small { display: none; }
   .webapp { aspect-ratio: 1 / 1.12; }
   .devices { padding: 0 9% 9% 0; }
-  .devices > .phone { width: 30%; }
+  .devices-phone { width: 30%; }
   .browser-bar span { translate: 0 0; }
 
   .mobile-download {
