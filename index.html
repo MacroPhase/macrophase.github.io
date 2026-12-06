@@ -3,313 +3,691 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MacroPhase — Android nutrition tracker</title>
-  <meta name="description" content="MacroPhase is an Android nutrition tracker with adaptive calorie targets, local-first data, and an optional AI coach. Free closed beta.">
-  <meta name="theme-color" content="#0F0F12">
-  <link rel="canonical" href="https://macrophase.github.io/">
-  <meta property="og:title" content="MacroPhase — Android nutrition tracker">
-  <meta property="og:description" content="Track calories, macros, and weight on Android. Targets adapt from your food logs and weight trend. No account required.">
-  <meta property="og:image" content="https://macrophase.github.io/img/dashboard.webp">
+  <title>MacroPhase — Android nutrition tracker with a free AI coach</title>
+  <meta name="description" content="MacroPhase is an Android nutrition tracker with adaptive calorie targets, a free AI coach that logs for you, cloud sync with a web app, a Wear OS app, and an MCP connection for Claude, ChatGPT and Grok. Local-first. Free beta.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="canonical" href="https://macrophase.app/">
+  <meta property="og:title" content="MacroPhase — Android nutrition tracker with a free AI coach">
+  <meta property="og:description" content="Tell it what you ate. Adaptive targets, a free AI coach, cloud sync, Wear OS, and your log inside Claude and ChatGPT. Free in beta.">
+  <meta property="og:image" content="https://macrophase.app/img/og.png">
+  <meta property="og:url" content="https://macrophase.app/">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch.png">
+  <link rel="preload" href="fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="brand-bar" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
 
-  <header>
-    <div class="wrap site-header">
-      <a class="logo" href="#top">
-        <img src="img/mark.png" width="96" height="96" alt="">
-        <span class="logo-name">MacroPhase</span>
-        <span class="logo-meta">Beta</span>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="MacroPhase home">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="8"/>
+          <path d="M14 39 34 9" stroke="#09090b" stroke-width="4"/>
+        </svg>
+        MacroPhase
+        <small>Beta</small>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="#product">Product</a>
-        <a href="#targets">Targets</a>
-        <a href="#coach">Coach</a>
-        <a href="https://macrophase.github.io/Docs/#/" rel="noopener">Docs</a>
-        <a href="https://discord.gg/qDCXcrFGwz" rel="noopener">Discord</a>
-        <a href="https://github.com/MacroPhase/App/releases" rel="noopener">GitHub</a>
-        <a class="nav-download" href="#download">Download</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#coach">Coach</a></li>
+          <li><a href="#connect">AI Assistants</a></li>
+          <li><a href="#cloud">Cloud</a></li>
+          <li><a href="#engine">Targets</a></li>
+          <li><a href="#logging">Logging</a></li>
+          <li><a href="#watch">Watch</a></li>
+        </ul>
       </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://cloud.macrophase.app" rel="noopener">Cloud sign in</a>
+        <a class="btn btn-primary btn-sm" href="#download">Download</a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
+  <div class="mobile-menu">
+    <a href="#coach">Coach</a>
+    <a href="#connect">AI Assistants</a>
+    <a href="#cloud">Cloud</a>
+    <a href="#engine">Targets</a>
+    <a href="#logging">Logging</a>
+    <a href="#watch">Watch</a>
+    <a href="#download">Download</a>
+    <a href="https://cloud.macrophase.app" rel="noopener">Cloud sign in ↗</a>
+  </div>
+
   <main id="main">
-    <section class="wrap hero" id="top">
-      <div>
-        <p class="kicker">Android nutrition tracker · Free closed beta</p>
-        <h1>An Android nutrition tracker that updates its targets from your real data.</h1>
-        <p class="lede">
-          MacroPhase logs calories, macros, and micronutrients, then estimates expenditure from your food history and weight trend. No account required.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" data-download href="https://github.com/MacroPhase/App/releases/download/v1.0.100075/MacroPhase-v1.0.100076-beta.apk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            Download Beta APK
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <a class="release-pill" href="#download" data-reveal>
+            <b>New</b>
+            <span><span data-version>v1.0.100104</span> · <span data-release-title>Faster logging, Households, TDEE fixes and local Wear OS</span></span>
           </a>
-          <div class="text-links">
-            <a href="https://github.com/MacroPhase/App/releases" rel="noopener">Releases</a>
-            <a href="https://discord.gg/qDCXcrFGwz" rel="noopener">Discord</a>
-            <a href="https://macrophase.github.io/Docs/#/" rel="noopener">Docs</a>
-          </div>
-        </div>
-        <p class="release-meta">
-          Android APK · <span id="version-label">v1.0.100075</span>
-          · <span id="release-date">10 Sep 2026</span>
-        </p>
-      </div>
-      <figure class="hero-figure">
-        <div class="shot">
-          <img src="img/dashboard.webp" width="900" height="1836" alt="MacroPhase dashboard on Sunday, September 13, with a full week of calorie and macro bars, remaining targets, and food search.">
-        </div>
-        <figcaption class="shot-caption">Dashboard from the current Android beta, with a week of logging behind it.</figcaption>
-      </figure>
-    </section>
-
-    <hr class="rule wrap">
-
-    <section class="wrap-wide product-still" id="product">
-      <div class="still-copy">
-        <p class="idx">01 / Product</p>
-        <div>
-          <h2>Built around the actual tracker, not a marketing shell.</h2>
-          <p>
-            MacroPhase is a dark, Android-native nutrition app: daily logging, weekly review, and a coach named Phase when you want one. The interface is the brand.
+          <h1 data-split>Tell it what you ate.<br> It handles the rest.</h1>
+          <p class="lede" data-reveal style="--d:3">
+            A nutrition tracker for Android with an AI coach that logs your food, and calorie targets that adapt to your real data.
           </p>
-        </div>
-      </div>
-      <div class="still-stage">
-        <figure class="still-primary">
-          <div class="shot">
-            <img src="img/dashboard.webp" width="900" height="1836" alt="MacroPhase dashboard showing a filled week of nutrition against calorie, protein, fat, and carb targets.">
-          </div>
-        </figure>
-        <figure class="still-secondary">
-          <div class="shot">
-            <img src="img/phase.webp" width="900" height="1836" alt="Phase reviewing today's intake and remaining calories after being asked for a snack that fits remaining macros.">
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <hr class="rule wrap">
-
-    <section class="wrap editorial" id="targets">
-      <div class="editorial-copy">
-        <p class="idx">02 / Adaptive targets</p>
-        <h2>Your targets follow what your body actually does.</h2>
-        <p>
-          Most apps set a calorie target from a formula and leave it there. MacroPhase compares what you eat with how your trend weight moves, then estimates expenditure from that relationship.
-        </p>
-        <p>
-          After several days of consistent logging, the initial calculator estimate is replaced by a data-driven TDEE. Weekly check-ins propose adjustments. You approve or override them.
-        </p>
-        <p class="note">
-          Trend weight can use a longer exponential average or a 3-state smoother. The expenditure engine accounts for the energy density of tissue gained or lost, and for whether you are losing, maintaining, or gaining.
-        </p>
-      </div>
-      <figure class="figure-plain">
-        <div class="shot">
-          <img src="img/energy.webp" width="900" height="1836" alt="Energy balance chart comparing nutrition intake with estimated expenditure, showing a small daily surplus.">
-        </div>
-        <figcaption class="shot-caption">Intake against estimated expenditure, from the dashboard.</figcaption>
-      </figure>
-    </section>
-
-    <section class="wrap steps" id="logging">
-      <div class="steps-intro">
-        <p class="idx">03 / Daily work</p>
-        <h2>Three habits. The rest is math.</h2>
-        <p>The app is built around a loop you already know if you have used a serious tracker.</p>
-      </div>
-      <ol class="step-list">
-        <li>
-          <p class="idx">Log food</p>
-          <h3>Search, scan, photograph, or describe it.</h3>
-          <p>Local databases first. Barcode scanning on-device. Optional photo analysis and natural-language logging through Phase.</p>
-        </li>
-        <li>
-          <p class="idx">Log weight</p>
-          <h3>Read the trend, not the bounce.</h3>
-          <p>Daily scale weight jumps with water. MacroPhase separates that noise from the direction your weight is actually moving.</p>
-        </li>
-        <li>
-          <p class="idx">Check in</p>
-          <h3>Review the week. Keep or change the target.</h3>
-          <p>Once a week the app looks at adherence and trend, then suggests an adjustment. Nothing changes until you accept it.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="wrap editorial reverse" id="food">
-      <figure class="figure-plain">
-        <div class="shot">
-          <img src="img/food.webp" width="900" height="1836" alt="Logging 400 grams of chicken breast with live calorie and macro totals and a numeric keypad.">
-        </div>
-        <figcaption class="shot-caption">Add a food by grams, serving, or a saved amount. Search and barcode are in the same flow.</figcaption>
-      </figure>
-      <div class="editorial-copy">
-        <p class="idx">04 / Food logging</p>
-        <h2>A food log that still works when the network does not.</h2>
-        <p>
-          Search starts with foods you have already logged, then bundled and downloaded databases on the phone. Open Food Facts is the online fallback for packaged products.
-        </p>
-        <ul class="db-list">
-          <li>USDA Foundation Foods ships with the app.</li>
-          <li>Optional packs: CIQUAL, CoFID, BEDCA, AUSNUT, and regional Open Food Facts sets.</li>
-          <li>Custom foods, recipes, favorites, and time-based picks for what you usually eat at a given hour.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="wrap-wide pair" id="depth">
-      <article>
-        <p class="idx">05 / Micronutrients</p>
-        <h2>More than calories and protein.</h2>
-        <p>
-          Food entries carry micronutrients alongside macros. Phase can look at recent averages and talk about gaps in foods you already eat, instead of leaving you with a wall of unlabeled bars.
-        </p>
-        <p class="note">Coverage depends on the database behind each item. Whole-food sources such as USDA and CIQUAL are stronger here than many packaged-food records.</p>
-      </article>
-      <article>
-        <p class="idx">06 / Health Connect</p>
-        <h2>Wearable data as context, not another dashboard.</h2>
-        <p>
-          MacroPhase can read Android Health Connect and write some data back. That context is available when you ask why a stall happened, or when expenditure needs activity in the picture.
-        </p>
-        <dl class="facts">
-          <dt>Reads</dt>
-          <dd>Steps, sleep, heart rate, active calories, and body composition when those records exist.</dd>
-          <dt>Writes</dt>
-          <dd>Nutrition from your food log, and weight entries.</dd>
-        </dl>
-        <figure class="figure-plain pair-shot">
-          <div class="shot">
-            <img src="img/sleep.webp" width="900" height="1064" alt="Sleep screen showing 9 hours 25 minutes last night, pulled from Health Connect, with 7-day and 30-day averages.">
-          </div>
-        </figure>
-      </article>
-    </section>
-
-    <section class="wrap coach" id="coach">
-      <figure class="figure-plain">
-        <div class="shot">
-          <img src="img/phase-chat.webp" width="900" height="1836" alt="Phase analyzing micronutrients after being asked what nutrients are lacking, citing fiber, potassium, and calcium.">
-        </div>
-      </figure>
-      <div>
-        <p class="idx">07 / Phase</p>
-        <h2>A coach that can write to your log, if you want one.</h2>
-        <p>
-          Phase is optional. Tracking does not depend on it. When you use it, it can search foods, log a meal from a sentence, analyze a plate photo, create recipes, and query your trends.
-        </p>
-        <p>
-          Bring your own API key. MacroPhase talks to the provider you configure — Gemini, OpenAI-compatible, Anthropic, or OpenRouter. Conversation context goes to that provider. Food history and weight records stay on the phone unless you ask Phase to look them up for a reply.
-        </p>
-        <p class="note">
-          Read <a href="https://macrophase.github.io/Docs/#/resources/privacy_api" rel="noopener">Privacy and API usage</a> in the docs for the exact split.
-        </p>
-      </div>
-    </section>
-
-    <hr class="rule wrap">
-
-    <section class="wrap local" id="data">
-      <div class="local-grid">
-        <div>
-          <p class="idx">08 / Local-first</p>
-          <h2>No account. Your log lives on the phone.</h2>
-          <p>
-            MacroPhase does not require an account to track. Food logs, weights, recipes, and coach memory are stored locally. Export a backup when you change devices.
-          </p>
-        </div>
-        <ul class="detail-list">
-          <li>
-            <strong>Export and import</strong>
-            <span>CSV or JSON backups from data management. Full, food-only, or weight-only scopes.</span>
-          </li>
-          <li>
-            <strong>MacroFactor</strong>
-            <span>Official MacroFactor exports can be imported during onboarding or later from settings.</span>
-          </li>
-          <li>
-            <strong>Other CSVs</strong>
-            <span>Standard food and weight spreadsheets usually import. Unusual formats can be parsed with Phase.</span>
-          </li>
-          <li>
-            <strong>Free closed beta</strong>
-            <span>The Android APK is free to download while the app is in closed beta. AI quality depends on the key you bring.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="download" id="download">
-      <div class="wrap download-grid">
-        <div>
-          <p class="idx">09 / Install</p>
-          <h2>Download the Android beta.</h2>
-          <p>
-            Sideload the APK from GitHub Releases. That is the current distribution path. Join Discord if you want build notes and a place to report issues.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" data-download href="https://github.com/MacroPhase/App/releases/download/v1.0.100075/MacroPhase-v1.0.100076-beta.apk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Download Beta APK
+          <div class="hero-actions" data-reveal style="--d:4">
+            <a class="btn btn-primary" data-download href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/app-arm64-v8a-beta.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+              Download for Android
             </a>
-            <div class="text-links">
-              <a href="https://github.com/MacroPhase/App/releases" rel="noopener">All releases</a>
-              <a href="https://discord.gg/qDCXcrFGwz" rel="noopener">Discord</a>
-              <a href="https://macrophase.github.io/Docs/#/" rel="noopener">Documentation</a>
+            <a class="btn btn-ghost" href="https://cloud.macrophase.app" rel="noopener">Open MacroPhase Cloud</a>
+          </div>
+          <p class="free-ai" data-reveal style="--d:5">
+            <b>25 free AI messages every day.</b>
+            Currently Claude Haiku 5.5. No API key or subscription. Or bring your own key.
+          </p>
+        </div>
+
+        <div class="hero-stage" data-reveal="scale" style="--d:2">
+          <div class="float-card fc-1" data-parallax="0.06"><img src="img/d-nutrition.webp" width="640" height="497" alt=""></div>
+          <div class="float-card fc-2" data-parallax="0.1"><img src="img/d-actions.webp" width="640" height="240" alt=""></div>
+          <div class="phone hero-phone">
+            <div class="phone-screen cycle" data-interval="4200">
+              <img class="on" src="img/s-dashboard.webp" width="720" height="1507" alt="MacroPhase dashboard with a week of calorie and macro bars against daily targets.">
+              <img src="img/s-strategy.webp" width="720" height="1468" alt="Strategy tab showing trend weight, pace and milestones." loading="lazy">
+              <img src="img/s-coach-chart.webp" width="720" height="1468" alt="Phase answering a protein question with a chart of the last seven days." loading="lazy">
+              <img src="img/s-foodlog.webp" width="720" height="1507" alt="Food log timeline for a day with meals and totals." loading="lazy">
             </div>
           </div>
-          <ol class="install">
-            <li><b>1.</b> Allow installation from the browser or file manager on your phone.</li>
-            <li><b>2.</b> Open the APK and install MacroPhase.</li>
-            <li><b>3.</b> Complete onboarding. An API key is only needed if you want Phase.</li>
-          </ol>
         </div>
-        <details class="changelog" id="changelog">
-          <summary>
-            Latest notes · <span id="changelog-version">v1.0.100075</span>
-            · <span id="changelog-date">10 Sep 2026</span>
-          </summary>
-          <div class="changelog-body" id="changelog-body"></div>
-        </details>
+      </div>
+    </section>
+
+    <!-- ============ COACH ============ -->
+    <section class="section alt" id="coach">
+      <div class="wrap">
+        <div class="coach-grid">
+          <div class="coach-copy">
+            <p class="eyebrow" data-reveal>Phase, the coach</p>
+            <h2 data-split>An AI coach that actually edits your log.</h2>
+            <p class="lede" data-reveal>
+              Type it, say it or photograph it. Phase finds the foods, logs them, and asks before it changes anything.
+            </p>
+            <div class="scenario-tabs" role="tablist" aria-label="Coach demo" data-reveal>
+              <button type="button" role="tab" data-scenario="log" aria-selected="true">Log a meal</button>
+              <button type="button" role="tab" data-scenario="chart" aria-selected="false">Ask about your week</button>
+              <button type="button" role="tab" data-scenario="plan" aria-selected="false">What should I eat?</button>
+            </div>
+          </div>
+
+          <div class="chat-stage" data-reveal="scale">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="chat" id="chat-demo" aria-label="Animated replay of Phase coach conversations" role="img">
+                  <div class="chat-top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    <span>Phase<svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.900 10.5 10.5-5.600.6-9.900 4.900-10.500 10.500C11.400 16.900 7.100 12.600 1.500 12 7.100 11.400 11.400 7.100 12 1.500z"/></svg></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                  </div>
+                  <div class="chat-body"></div>
+                  <div class="chat-input">
+                    <span><span class="ph">Ask Phase…</span><span class="typed"></span></span>
+                    <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="list" data-reveal>
+          <li><h3>Photos and labels</h3><p>Snap a plate or a nutrition label.</p></li>
+          <li><h3>Answers with charts</h3><p>Built from your own numbers.</p></li>
+          <li><h3>It remembers</h3><p>Your diet, usual foods and servings.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AI OPTIONS ============ -->
+    <section class="section" id="ai">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>AI options</p>
+          <h2 data-split>Free AI built in. Or bring your own.</h2>
+        </div>
+        <ul class="list cols-4" data-reveal>
+          <li><h3>Phase AI</h3><p>25 messages a day, free. Sign in with Google.</p></li>
+          <li><h3>Your subscription</h3><p>Sign in with ChatGPT or SuperGrok. No API key.</p></li>
+          <li><h3>Your own key</h3><p>Gemini, Claude, Grok, OpenRouter or any OpenAI-compatible endpoint.</p></li>
+          <li><h3>On-device</h3><p>Gemma 4 runs on the phone, fully offline.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AI ASSISTANTS (MCP) ============ -->
+    <section class="section alt" id="connect">
+      <div class="wrap">
+        <div class="mcp-grid">
+          <div>
+            <p class="eyebrow" data-reveal>AI assistants · MCP</p>
+            <h2 data-split>Skip the app. Just tell Claude.</h2>
+            <p class="lede" data-reveal>
+              Connect MacroPhase to Claude, ChatGPT, Gemini, Mistral Vibe or any assistant that takes a custom MCP server. It searches the real food database and logs for you.
+            </p>
+            <p class="meta-line" data-reveal>Free · 76 tools · Google sign-in</p>
+            <p data-reveal>
+              <a class="link-arrow" href="https://cloud.macrophase.app/settings/mcp" rel="noopener">Set it up in two minutes
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </p>
+          </div>
+
+          <div data-reveal="right">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i><span>your assistant · MacroPhase connected</span></div>
+              <div class="window-body">
+                <div class="a-user">had 200g of rice and two eggs for lunch, log it</div>
+                <div class="a-tool">
+                  <header>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.400L3 18v3h3l6.300-6.300a4 4 0 0 0 5.400-5.400l-2.700 2.700-2-2z"/></svg>
+                    MacroPhase · log_food_batch
+                    <span class="ok">done</span>
+                  </header>
+<pre><b>search_food</b>  "rice, cooked"  →  <em>matched</em>
+<b>search_food</b>  "egg, whole"    →  <em>matched</em>
+<b>log_food_batch</b>  lunch · 2 items  →  <em>saved to cloud</em></pre>
+                </div>
+                <div class="a-bot">Logged to lunch: <b>rice, 200 g</b> and <b>2 eggs</b>. Want me to check what that leaves you for dinner?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOUD ============ -->
+    <section class="section light" id="cloud">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow" data-reveal>MacroPhase Cloud</p>
+          <h2 data-split>One log. Every screen you own.</h2>
+          <p class="lede" data-reveal>Optional sync and a full web app. Free, and off until you sign in.</p>
+          <p class="cloud-cta" data-reveal>
+            <a class="btn btn-primary" href="https://cloud.macrophase.app" rel="noopener">
+              Sign in at cloud.macrophase.app
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </p>
+        </div>
+
+        <div class="scenario-tabs web-tabs" role="tablist" aria-label="Web app preview" data-reveal>
+          <button type="button" role="tab" data-web="today" aria-selected="true">Today</button>
+          <button type="button" role="tab" data-web="nutrition" aria-selected="false">Nutrition</button>
+          <button type="button" role="tab" data-web="body" aria-selected="false">Body</button>
+        </div>
+
+        <div class="devices" data-reveal>
+          <div class="browser" role="img" aria-label="Preview of the MacroPhase web app with demo data: today's calories and macros, meals, weekly nutrition and weight trend.">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>cloud.macrophase.app/<b data-web-url>today</b></span></div>
+            <div class="webapp" id="webapp" aria-hidden="true">
+              <div class="wa">
+                <aside class="wa-side">
+                  <div class="wa-brand">
+                    <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="#1b1b1d" stroke-width="8"/><path d="M14 39 34 9" stroke="#efedf3" stroke-width="4"/></svg>
+                    MacroPhase
+                  </div>
+                  <div class="wa-nav">
+                    <button type="button" tabindex="-1" data-web="today" class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Today</button>
+                    <button type="button" tabindex="-1" data-web="nutrition"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 2-3 5-3 9h3"/></svg>Nutrition</button>
+                    <button type="button" tabindex="-1" data-web="body"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Body</button>
+                    <span><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0 0 4h14"/></svg>Library</span>
+                    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 3 6m16-2 2 2"/></svg>Tasks</span>
+                    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.600 5.600l2.100 2.100m8.600 8.600 2.100 2.100m0-12.800-2.100 2.100m-8.600 8.600-2.100 2.100"/></svg>Settings</span>
+                  </div>
+                  <div class="wa-bottom">
+                    <span class="wa-add">+ Add food</span>
+                    <div class="wa-device"><b>Your phone</b><small>Synced 2 minutes ago</small></div>
+                  </div>
+                </aside>
+
+                <div class="wa-main">
+                  <div class="wa-top"><span class="wa-search">Search or log a food <kbd>Ctrl K</kbd></span><span class="wa-avatar">MP</span></div>
+
+                  <div class="wa-page" data-page="today">
+                    <div class="wa-head"><div><h4 data-web-date>Sunday, December 6</h4><p>Today, at a glance.</p></div><span class="wa-btn">+ Add food</span></div>
+                    <div class="wa-card wa-hero">
+                      <div class="wa-ring"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="55 100"/></svg><span>55%</span></div>
+                      <div class="wa-nums"><small>Eaten today</small><b>1,436<i> kcal</i></b><small>of 2,600 kcal target</small><u>Edit targets</u></div>
+                      <div class="wa-macros">
+                        <div style="--c:#e07b54;--v:62%"><span>Protein</span><em>112 / 180 g</em><i></i></div>
+                        <div style="--c:#4caf72;--v:51%"><span>Carbs</span><em>148 / 290 g</em><i></i></div>
+                        <div style="--c:#e8c842;--v:55%"><span>Fat</span><em>44 / 80 g</em><i></i></div>
+                        <p>1,164 kcal left: about 68 g protein, 142 g carbs, 36 g fat to go.</p>
+                      </div>
+                    </div>
+                    <div class="wa-sec">Meals <u>Open food log</u></div>
+                    <div class="wa-card wa-meals">
+                      <div class="wa-meal"><b>Breakfast</b><span>412 kcal</span></div>
+                      <div class="wa-food"><span>Greek yogurt, plain<small>250 g</small></span><span>165 kcal</span></div>
+                      <div class="wa-food"><span>Rolled oats<small>65 g</small></span><span>247 kcal</span></div>
+                      <div class="wa-meal"><b>Lunch</b><span>624 kcal</span></div>
+                      <div class="wa-food"><span>Chicken breast, cooked<small>180 g</small></span><span>299 kcal</span></div>
+                      <div class="wa-food"><span>Rice, cooked<small>250 g</small></span><span>325 kcal</span></div>
+                      <div class="wa-meal"><b>Dinner</b><span></span></div>
+                      <div class="wa-empty">Nothing yet.</div>
+                    </div>
+                  </div>
+
+                  <div class="wa-page" data-page="nutrition" hidden>
+                    <div class="wa-head"><div><h4>Nutrition</h4><p>This week against your targets.</p></div>
+                      <div class="wa-seg"><span>Day</span><span class="on">Week</span><span>Month</span><span>Micros</span><span>Compare</span></div>
+                    </div>
+                    <div class="wa-card">
+                      <div class="wa-stat"><b>2,480</b><span>kcal average · target 2,600</span></div>
+                      <div class="wa-bars"><i style="--h:78%"></i><i style="--h:84%"></i><i style="--h:71%"></i><i style="--h:88%"></i><i style="--h:80%"></i><i style="--h:92%"></i><i style="--h:44%"></i></div>
+                      <div class="wa-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                    </div>
+                    <div class="wa-grid">
+                      <div class="wa-card wa-macros">
+                        <div class="wa-sec">Macros, daily average</div>
+                        <div style="--c:#e07b54;--v:92%"><span>Protein</span><em>166 / 180 g</em><i></i></div>
+                        <div style="--c:#4caf72;--v:88%"><span>Carbs</span><em>255 / 290 g</em><i></i></div>
+                        <div style="--c:#e8c842;--v:96%"><span>Fat</span><em>77 / 80 g</em><i></i></div>
+                      </div>
+                      <div class="wa-card wa-micro">
+                        <div class="wa-sec">Micronutrients</div>
+                        <div><span>Fiber</span><i style="--v:82%"></i><em>82%</em></div>
+                        <div><span>Iron</span><i style="--v:96%"></i><em>96%</em></div>
+                        <div><span>Calcium</span><i style="--v:71%"></i><em>71%</em></div>
+                        <div><span>Vitamin C</span><i style="--v:100%"></i><em>118%</em></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="wa-page" data-page="body" hidden>
+                    <div class="wa-head"><div><h4>Body</h4><p>Weight, expenditure and activity.</p></div><span class="wa-btn">+ Log weight</span></div>
+                    <div class="wa-card">
+                      <div class="wa-sec">Weight</div>
+                      <div class="wa-stat"><b>80.3 kg</b><span>trend weight</span></div>
+                      <svg class="wa-spark" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 16 C 30 14, 50 24, 80 22 S 120 30, 150 27 S 190 38, 220 36 S 260 40, 290 46 S 330 44, 360 53 S 390 56, 400 55"/></svg>
+                      <p class="wa-sub">Latest weigh-in 80.6 kg · Estimated expenditure 2,754 kcal/day</p>
+                    </div>
+                    <div class="wa-grid">
+                      <div class="wa-card">
+                        <div class="wa-sec">Expenditure</div>
+                        <div class="wa-stat"><b>2,754</b><span>kcal/day</span></div>
+                        <p class="wa-sub">Estimated from your intake and weight trend.</p>
+                      </div>
+                      <div class="wa-card">
+                        <div class="wa-sec">Steps and sleep</div>
+                        <div class="wa-act"><div><b>8,412</b><span>steps today</span></div><div><b>7 h 24 m</b><span>sleep last night</span></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone"><div class="phone-screen"><img src="img/s-foodlog.webp" width="720" height="1507" loading="lazy" alt="The same day's food log in the Android app."></div></div>
+        </div>
+        <p class="caption" data-reveal>Web app preview with demo data.</p>
+
+        <ul class="list" data-reveal>
+          <li><h3>Full editing on desktop</h3><p>Log, move and compare from a keyboard.</p></li>
+          <li><h3>You choose what syncs</h3><p>18 switches. Health data stays off by default.</p></li>
+          <li><h3>Households</h3><p>Share recipes and foods with up to 8 people.</p></li>
+          <li><h3>Recipe links</h3><p>Anyone can open one, no sign-in needed.</p></li>
+          <li><h3>Google or anonymous</h3><p>Sign in with no email, just a recovery key.</p></li>
+          <li><h3>Yours to leave</h3><p>Export as JSON or CSV, or delete the account.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ENGINE ============ -->
+    <section class="section" id="engine">
+      <div class="wrap">
+        <div class="engine-grid">
+          <div>
+            <p class="eyebrow" data-reveal>Adaptive targets</p>
+            <h2 data-split>Targets that follow what your body actually does.</h2>
+            <p class="lede" data-reveal>
+              MacroPhase compares what you eat with how your weight trends, estimates your real expenditure, and suggests a change at a weekly check-in.
+            </p>
+          </div>
+
+          <div class="chart-card" data-reveal="right">
+            <div class="chart-head">
+              <div><small>Trend weight</small><b><span data-count="80" style="all:unset">80</span>.3<span>kg</span></b></div>
+              <div><small>Estimated expenditure</small><b><span data-count="2754" style="all:unset">2,754</span><span>kcal</span></b></div>
+            </div>
+            <div class="legend"><span><i style="--c:var(--ink-3)"></i>Scale weight</span><span><i style="--c:var(--cal)"></i>Trend weight</span></div>
+            <div class="chart" data-inview>
+              <svg viewBox="0 0 560 260" role="img" aria-label="Chart: scattered daily scale weights with a smooth trend line running through them.">
+                <line class="grid-line" x1="0" x2="520" y1="30" y2="30"/>
+                <line class="grid-line" x1="0" x2="520" y1="100" y2="100"/>
+                <line class="grid-line" x1="0" x2="520" y1="170" y2="170"/>
+                <line class="grid-line" x1="0" x2="520" y1="240" y2="240"/>
+                <text x="530" y="34">80.9</text><text x="530" y="104">80.5</text><text x="530" y="174">80.2</text><text x="530" y="244">79.8</text>
+                <path class="band" d="M0 118 C 60 110, 120 116, 180 112 S 300 100, 360 92 S 470 74, 520 72 L 520 148 C 470 150, 420 160, 360 166 S 240 176, 180 180 S 60 184, 0 186 Z"/>
+                <path class="trend" pathLength="1" d="M0 152 C 40 156, 80 154, 130 153 S 200 150, 240 146 S 300 148, 340 140 S 400 128, 440 124 S 490 112, 520 112"/>
+                <g>
+                  <circle class="dot" style="--i:0" cx="6" cy="128" r="4"/><circle class="dot" style="--i:1" cx="42" cy="206" r="4"/><circle class="dot" style="--i:2" cx="80" cy="164" r="4"/>
+                  <circle class="dot" style="--i:3" cx="116" cy="172" r="4"/><circle class="dot" style="--i:4" cx="152" cy="170" r="4"/><circle class="dot" style="--i:5" cx="190" cy="108" r="4"/>
+                  <circle class="dot" style="--i:6" cx="226" cy="192" r="4"/><circle class="dot" style="--i:7" cx="262" cy="170" r="4"/><circle class="dot" style="--i:8" cx="300" cy="128" r="4"/>
+                  <circle class="dot" style="--i:9" cx="336" cy="84" r="4"/><circle class="dot" style="--i:10" cx="372" cy="128" r="4"/><circle class="dot" style="--i:11" cx="410" cy="170" r="4"/>
+                  <circle class="dot" style="--i:12" cx="446" cy="62" r="4"/><circle class="dot" style="--i:13" cx="484" cy="170" r="4"/><circle class="dot" style="--i:14" cx="516" cy="96" r="4"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="trio">
+          <figure data-reveal data-parallax="0.03">
+            <div class="phone"><div class="phone-screen"><img src="img/s-strategy.webp" width="720" height="1468" loading="lazy" alt="Strategy tab: trend weight 85.2 kg, pace, weeks since start, status and milestones."></div></div>
+            <figcaption><b>Strategy</b><span>Pace, goal dates and projections.</span></figcaption>
+          </figure>
+          <figure data-reveal style="--d:1" data-parallax="0.06">
+            <div class="phone"><div class="phone-screen"><img src="img/s-expenditure.webp" width="720" height="1507" loading="lazy" alt="Expenditure chart over 14 days with a flux range band, averaging 2754 kcal."></div></div>
+            <figcaption><b>Expenditure</b><span>A TDEE measured from your data.</span></figcaption>
+          </figure>
+          <figure data-reveal style="--d:2" data-parallax="0.03">
+            <div class="phone"><div class="phone-screen"><img src="img/s-checkin.webp" width="720" height="1468" loading="lazy" alt="Strategy check-in card showing energy, average intake and the next weekly check-in."></div></div>
+            <figcaption><b>Weekly check-in</b><span>Nothing changes until you accept it.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGGING ============ -->
+    <section class="section alt" id="logging">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Logging</p>
+          <h2 data-split>Fast enough that you keep doing it.</h2>
+        </div>
+
+        <div class="demo-pair">
+          <div data-reveal>
+            <h3>Search</h3>
+            <p>Plain foods rank first, from every database at once.</p>
+            <div class="search-demo" id="search-demo" aria-hidden="true">
+              <div class="search-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg>
+                <span class="q"></span>
+              </div>
+              <ul class="results"></ul>
+            </div>
+          </div>
+          <div data-reveal style="--d:1">
+            <h3>Barcode</h3>
+            <p>Scan a whole shop in one go.</p>
+            <div class="scanner" aria-hidden="true"><div class="bars"></div></div>
+          </div>
+        </div>
+
+        <ul class="list" data-reveal>
+          <li><h3>Picks</h3><p>Your usual foods, at the hour you eat them.</p></li>
+          <li><h3>One tap, then undo</h3><p>Instant add with a 10-second undo.</p></li>
+          <li><h3>Real servings</h3><p>Log 2 eggs and it stays 2 eggs.</p></li>
+          <li><h3>Works offline</h3><p>USDA data built in, plus national packs.</p></li>
+          <li><h3>3 million products</h3><p>Packaged foods from Open Food Facts.</p></li>
+          <li><h3>Widgets</h3><p>Five of them, including log-by-sentence.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WATCH ============ -->
+    <section class="section" id="watch">
+      <div class="wrap">
+        <div class="watch-grid">
+          <div class="watch-stage" data-reveal="scale">
+            <div class="watch" data-inview>
+              <div class="watch-case">
+                <div class="watch-face">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="track" cx="50" cy="50" r="44"/>
+                    <circle class="arc" cx="50" cy="50" r="44" pathLength="100"/>
+                  </svg>
+                  <div class="watch-ui">
+                    <time>14:02</time>
+                    <b><span data-count="1164">1,164</span></b>
+                    <small>kcal left</small>
+                    <div class="watch-bars" aria-hidden="true">
+                      <i style="--c:var(--pro);--v:.62;--i:0"></i>
+                      <i style="--c:var(--carb);--v:.51;--i:1"></i>
+                      <i style="--c:var(--fat);--v:.55;--i:2"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="watch-crown" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow" data-reveal>Wear OS</p>
+            <h2 data-split>Your day, on your wrist.</h2>
+            <p class="lede" data-reveal>For Wear OS 3 and newer. It syncs straight with your phone, no cloud account needed.</p>
+            <ul class="list cols-2" data-reveal>
+              <li><h3>Log from the wrist</h3><p>Favorites, water and weight.</p></li>
+              <li><h3>Tile and complication</h3><p>Calories left on your watch face.</p></li>
+              <li><h3>Talk to Phase</h3><p>Speak or type to the coach.</p></li>
+              <li><h3>Offline outbox</h3><p>Entries sync when you reconnect.</p></li>
+            </ul>
+            <p data-reveal>
+              <a class="link-arrow" data-download-wear href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/macrophase-wear.apk">Download the Wear OS APK
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY + MORE ============ -->
+    <section class="section alt" id="more">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>And the rest</p>
+          <h2 data-split>Everything a serious tracker needs.</h2>
+        </div>
+      </div>
+      <div class="gallery" data-reveal>
+        <div class="marquee-track">
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-daily.webp" width="720" height="1507" loading="lazy" alt="Daily nutrition ring with remaining calories and macro bars."></div></div><figcaption>Daily nutrition</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-insights.webp" width="720" height="1507" loading="lazy" alt="Insights and habits grid with weigh-in, food logging, training and caffeine."></div></div><figcaption>Insights &amp; habits</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-foodlog.webp" width="720" height="1507" loading="lazy" alt="Food log timeline."></div></div><figcaption>Timeline</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-coach-logged.webp" width="720" height="1507" loading="lazy" alt="Phase confirming a logged shake with macros."></div></div><figcaption>Phase</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-energy.webp" width="720" height="1507" loading="lazy" alt="Energy balance chart against targets."></div></div><figcaption>Energy balance</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-trend.webp" width="720" height="1507" loading="lazy" alt="Weight trend chart with scale weights and trend line."></div></div><figcaption>Weight trend</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-plan.webp" width="720" height="1468" loading="lazy" alt="Strategy plan with the current program and macro targets."></div></div><figcaption>Program</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-layout.webp" width="720" height="1468" loading="lazy" alt="Food layout settings with a live preview."></div></div><figcaption>Food layout</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-training.webp" width="720" height="1507" loading="lazy" alt="Training screen with the week and recent workouts."></div></div><figcaption>Training</figcaption></figure>
+          <figure><div class="phone"><div class="phone-screen"><img src="img/s-decisions.webp" width="720" height="1468" loading="lazy" alt="AI settings listing the optional decision model helpers."></div></div><figcaption>Decision models</figcaption></figure>
+        </div>
+      </div>
+      <div class="wrap">
+        <ul class="list" data-reveal>
+          <li><h3>Progress photos</h3><p>Before and after, side by side.</p></li>
+          <li><h3>Micronutrients</h3><p>Vitamins, minerals and fiber.</p></li>
+          <li><h3>Health Connect</h3><p>Steps, sleep, heart rate and workouts.</p></li>
+          <li><h3>Imports</h3><p>MacroFactor, Cronometer, MyFitnessPal.</p></li>
+          <li><h3>Body metrics</h3><p>Ten measurements and body fat.</p></li>
+          <li><h3>Budget transfers</h3><p>Move calories between days.</p></li>
+          <li><h3>Shopping</h3><p>Lists, receipts and price history.</p></li>
+          <li><h3>Water and caffeine</h3><p>With a cutoff time for sleep.</p></li>
+          <li><h3>Themes</h3><p>Seven, from Midnight OLED to Espresso.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY ============ -->
+    <section class="section light" id="privacy">
+      <div class="wrap privacy-grid">
+        <div>
+          <p class="eyebrow" data-reveal>Local-first</p>
+          <h2 data-split>Your log lives on your phone.</h2>
+          <p class="lede" data-reveal>Works offline with no account. Nothing syncs until you sign in.</p>
+        </div>
+        <div class="rows" data-reveal="right">
+          <div><b>No account needed</b><span>Everything is stored on the device.</span></div>
+          <div><b>Encrypted keys</b><span>AES-256-GCM, backed by Android Keystore.</span></div>
+          <div><b>Your AI, your terms</b><span>Your key talks only to your provider. Phase AI records usage counts, not messages.</span></div>
+          <div><b>Backups</b><span>Export a ZIP of CSV files, or schedule it.</span></div>
+          <div><b>The details</b><span><a href="https://macrophase.app/Docs/#/resources/privacy_api" rel="noopener">Privacy and API usage</a> · <a href="https://cloud.macrophase.app/privacy" rel="noopener">Cloud privacy policy</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="eyebrow" data-reveal>Get it</p>
+          <h2 data-split>Free. Ready when you are.</h2>
+          <p class="lede" data-reveal>In beta, for Android 8.0 and newer. Installs as an APK from GitHub Releases.</p>
+        </div>
+
+        <div class="dl-grid">
+          <div class="card dl-card" data-reveal>
+            <div class="dl-version">
+              <b data-version>v1.0.100104</b>
+              <span>Released <span data-release-date>30 Nov 2026</span></span>
+            </div>
+            <p class="dl-title" data-release-title>Faster logging, Households, TDEE fixes and local Wear OS</p>
+            <div class="dl-actions">
+              <a class="btn btn-primary" data-download href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/app-arm64-v8a-beta.apk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+                Download APK
+              </a>
+              <a class="btn btn-ghost" href="https://discord.gg/qDCXcrFGwz" rel="noopener">Join the Discord</a>
+              <button class="btn btn-ghost" type="button" data-donate>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.500s-7.500-4.400-7.500-10A4.300 4.300 0 0 1 12 8a4.300 4.300 0 0 1 7.500 2.500c0 5.600-7.500 10-7.500 10z"/></svg>
+                Donate
+              </button>
+            </div>
+            <ul class="assets" id="asset-list">
+              <li><a href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/app-arm64-v8a-beta.apk"><span>Android · most phones</span><small>arm64-v8a · 50 MB</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a></li>
+              <li><a href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/app-universal-beta.apk"><span>Android · universal</span><small>all ABIs · 116 MB</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a></li>
+              <li><a href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/macrophase-wear.apk"><span>Wear OS watch app</span><small>sideload · 5 MB</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a></li>
+            </ul>
+            <ol class="steps">
+              <li>Download the APK and allow the install.</li>
+              <li>Open it and finish onboarding.</li>
+              <li>Optional: sign in to Cloud for sync and 25 free AI messages a day.</li>
+            </ol>
+          </div>
+
+          <div class="card dl-card" data-reveal style="--d:1">
+            <div class="notes-head">
+              <h3>What's new in <span data-version>v1.0.100104</span></h3>
+              <a class="link-arrow" data-release-link href="https://github.com/MacroPhase/App/releases/latest" rel="noopener">GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="notes" id="release-notes" tabindex="0">
+              <h4>⚡ Faster food logging</h4>
+              <ul>
+                <li><strong>1-tap + works on search results and Favorites again.</strong></li>
+                <li><strong>Faster barcode scanner</strong> with Multi-Scan, a flashlight toggle and Scan Label with AI.</li>
+                <li><strong>Raw / Cooked yield toggle</strong> and a calorie budget preview in the add-food sheet.</li>
+              </ul>
+              <h4>🏠 Households &amp; recipe sharing</h4>
+              <ul>
+                <li><strong>Households</strong> on Android, cloud and web: invite with a link and share recipes and custom foods.</li>
+                <li><strong>Recipe share links</strong> with notes, previews without signing in, and revoke.</li>
+              </ul>
+              <h4>📈 TDEE, Strategy &amp; Check-In</h4>
+              <ul>
+                <li><strong>Expenditure Engine V3 fixes</strong> and a Projected Weight Trend with goal ETA.</li>
+                <li><strong>Weekly Check-In biofeedback</strong> and Cronometer / MyFitnessPal CSV import.</li>
+              </ul>
+              <h4>⌚ Wear OS</h4>
+              <ul>
+                <li><strong>Works without MacroPhase Cloud</strong>, with an offline outbox.</li>
+              </ul>
+              <p><a href="https://github.com/MacroPhase/App/releases/latest" rel="noopener">Read the full notes on GitHub</a></p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="timeline" id="release-timeline" data-reveal aria-label="Recent releases">
+          <li><a href="https://github.com/MacroPhase/App/releases/tag/v1.0.100104" rel="noopener"><time datetime="2026-11-30">30 Nov 2026</time><span class="v">v1.0.100104</span><b>Faster logging, Households, TDEE fixes and local Wear OS</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/MacroPhase/App/releases/tag/v1.0.100102" rel="noopener"><time datetime="2026-11-08">8 Nov 2026</time><span class="v">v1.0.100102</span><b>Recipe sharing, a faster app and sync fixes</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/MacroPhase/App/releases/tag/v1.0.100101" rel="noopener"><time datetime="2026-10-28">28 Oct 2026</time><span class="v">v1.0.100101</span><b>MacroPhase on your wrist: Wear OS, Phase Tasks and faster food search</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/MacroPhase/App/releases/tag/v1.0.100095" rel="noopener"><time datetime="2026-10-17">17 Oct 2026</time><span class="v">v1.0.100095</span><b>Strategy 2.0, Phase AI, Smarter Logging &amp; More</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+          <li><a href="https://github.com/MacroPhase/App/releases/tag/v1.0.100091" rel="noopener"><time datetime="2026-10-01">1 Oct 2026</time><span class="v">v1.0.100091</span><b>MacroPhase Cloud is live for everyone</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p>&copy; <span id="year">2026</span> MacroPhase. Android nutrition tracker. Closed beta.</p>
-      <div class="footer-links">
-        <a href="https://macrophase.github.io/Docs/#/" rel="noopener">Docs</a>
-        <a href="https://github.com/MacroPhase/App/releases" rel="noopener">Releases</a>
-        <a href="https://discord.gg/qDCXcrFGwz" rel="noopener">Discord</a>
-        <a href="#download">Download</a>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="#top">
+            <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="8"/><path d="M14 39 34 9" stroke="#09090b" stroke-width="4"/></svg>
+            MacroPhase
+          </a>
+          <p class="footer-blurb">A nutrition and weight tracker for Android.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#coach">Phase coach</a></li>
+            <li><a href="#ai">AI options</a></li>
+            <li><a href="#engine">Adaptive targets</a></li>
+            <li><a href="#logging">Logging</a></li>
+            <li><a href="#watch">Wear OS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cloud</h4>
+          <ul>
+            <li><a href="https://cloud.macrophase.app" rel="noopener">Sign in</a></li>
+            <li><a href="#connect">AI assistants (MCP)</a></li>
+            <li><a href="#cloud">Sync &amp; web app</a></li>
+            <li><a href="https://cloud.macrophase.app/privacy" rel="noopener">Privacy policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://macrophase.app/Docs/#/" rel="noopener">Docs</a></li>
+            <li><a href="https://discord.gg/qDCXcrFGwz" rel="noopener">Discord</a></li>
+            <li><a href="https://github.com/MacroPhase/App/releases" rel="noopener">Releases</a></li>
+            <li><a href="#" data-donate role="button">Donate</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="wordmark" aria-hidden="true">MacroPhase</p>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> MacroPhase. Free beta for Android.</span>
+        <span>Not medical advice. AI estimates can be wrong; check what gets logged.</span>
       </div>
     </div>
   </footer>
 
   <div class="mobile-download">
-    <a class="btn" data-download href="https://github.com/MacroPhase/App/releases/download/v1.0.100075/MacroPhase-v1.0.100076-beta.apk">Download Beta APK</a>
+    <a class="btn btn-primary" data-download href="https://github.com/MacroPhase/App/releases/download/v1.0.100104/app-arm64-v8a-beta.apk">Download for Android</a>
   </div>
+
+  <dialog class="dialog" id="donate-dialog" aria-labelledby="donate-title">
+    <div class="dialog-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500s-7.500-4.400-7.500-10A4.300 4.300 0 0 1 12 8a4.300 4.300 0 0 1 7.500 2.500c0 5.600-7.500 10-7.500 10z"/></svg>
+    </div>
+    <h3 id="donate-title">Donations are coming soon</h3>
+    <p>Thank you for wanting to chip in. MacroPhase is free to use. Join the Discord to hear when donations open.</p>
+    <div class="dialog-actions">
+      <a class="btn btn-ghost btn-sm" href="https://discord.gg/qDCXcrFGwz" rel="noopener">Join the Discord</a>
+      <button class="btn btn-primary btn-sm" type="button" data-close>Got it</button>
+    </div>
+  </dialog>
 
   <script src="js/site.js"></script>
 </body>
